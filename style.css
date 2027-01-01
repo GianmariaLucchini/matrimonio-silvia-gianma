@@ -168,7 +168,61 @@ nav ul a.conferma { background: var(--verde); color: var(--bianco); padding: .35
 .modulo .bottone { justify-self: center; margin: 0; }
 #stato { text-align: center; }
 
-@media (max-width: 760px) {
+/* Invito a tre ante: chiuso mostra G e S, poi le ante si aprono */
+.invito-3d { position: relative; width: min(100%, 62rem, max(36rem, (100svh - 9rem) * 1.4)); aspect-ratio: 1210 / 863; margin: 2rem auto 0; perspective: 2200px; }
+.invito-3d img { display: block; width: 100%; height: 100%; }
+.pannello.centro { position: absolute; left: 25.7%; width: 48.6%; height: 100%; box-shadow: 0 10px 30px #0003; }
+.anta { position: absolute; top: 0; width: 25.7%; height: 100%; transform-style: preserve-3d; transition: transform 1.8s cubic-bezier(.6, 0, .3, 1); }
+.anta.sx { left: 0; transform-origin: right center; }
+.anta.dx { right: 0; transform-origin: left center; transition-delay: .35s; }
+.anta > div { position: absolute; inset: 0; backface-visibility: hidden; box-shadow: 0 10px 30px #0002; }
+.anta .fuori { transform: rotateY(180deg); }
+.chiuso .anta.sx { transform: rotateY(180deg) translateZ(-2px); }
+.chiuso .anta.dx { transform: rotateY(-180deg) translateZ(-1px); }
+.apri { position: absolute; inset: 0; width: 100%; background: none; border: 0; cursor: pointer; display: none; }
+.chiuso .apri { display: block; transform: translateZ(5px); }
+.apri span { position: absolute; left: 50%; bottom: 6%; translate: -50% 0; padding: .4rem 1.4rem; background: var(--verde); color: var(--bianco); font: 500 .95rem var(--serif); text-transform: uppercase; letter-spacing: .15em; }
+.pannelli-telefono { display: none; }
+@media (max-width: 640px) {
+  .pannelli-telefono { display: grid; gap: 1rem; max-width: 24rem; margin: 2.5rem auto 0; }
+  .pannelli-telefono img { width: 100%; height: auto; box-shadow: 0 6px 20px #0002; }
+}
+@media (prefers-reduced-motion: reduce) { .anta { transition: none; } }
+
+/* Ingresso: due ante a tutto schermo che si aprono sul sito */
+#ingresso { display: none; }
+.intro, .intro body { overflow: hidden; }
+.intro #ingresso { display: flex; position: fixed; inset: 0; z-index: 30; perspective: 1600px; cursor: pointer; }
+/* la parte centrale dell'invito, che si vede appena le ante si aprono */
+.cuore { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: #f6f7f2; }
+.cuore img { width: 100%; height: 100%; object-fit: contain; transition: scale 1.4s ease-in; }
+#ingresso.entra-nel-sito { opacity: 0; pointer-events: none; transition: opacity 1.4s ease; }
+.entra-nel-sito .cuore img { scale: 1.12; }
+.porta { position: relative; width: 50%; height: 100%; display: flex; flex-direction: column; align-items: center; overflow: hidden; background: #f6f7f2; color: #231f20; backface-visibility: hidden; transition: transform 1.3s cubic-bezier(.65, 0, .35, 1), opacity .4s ease .9s; }
+.porta.sx { transform-origin: left center; box-shadow: inset -12px 0 24px -18px #0006; }
+.porta.dx { transform-origin: right center; }
+.porta b { margin-top: 12svh; font: 400 clamp(6rem, 22vmin, 12rem)/1.4 "Petit Formal Script", cursive; }
+.porta span { font-size: .85rem; letter-spacing: .3em; }
+.porta img { order: -1; align-self: stretch; width: 100%; max-height: 28svh; object-fit: contain; object-position: top; margin-top: 0; }
+.porta b:first-of-type { margin-top: 14svh; }
+.porta.sx img { transform: scaleX(-1); }
+.aperto .porta { opacity: 0; }
+.aperto .porta.sx { transform: rotateY(-100deg); }
+.aperto .porta.dx { transform: rotateY(100deg); }
+/* Su schermi larghi: l'invito intero, con le pagine laterali che restano aperte */
+.trittico { display: none; }
+@media (min-width: 641px) {
+  .intro #ingresso .cuore, .intro #ingresso .porta { display: none; }
+  .trittico { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: var(--avorio); }
+  .trittico .invito-3d { margin: 0; width: min(94vw, (100svh - 3rem) * 1.4); transition: scale 1.4s ease-in; }
+  .trittico .anta { transition: transform 1.4s cubic-bezier(.6, 0, .3, 1); }
+  .trittico .anta.dx { transition-delay: .15s; }
+  .entra-nel-sito .trittico .invito-3d { scale: 1.08; }
+}
+@media (prefers-reduced-motion: reduce) { .entra-nel-sito .cuore img { scale: 1; } }
+@media (prefers-reduced-motion: reduce) { .aperto .porta.sx, .aperto .porta.dx { transform: none; } }
+
+@media (max-width: 880px) {
   #menu { display: block; }
   nav ul { display: none; position: absolute; left: 0; right: 0; top: 100%; flex-direction: column; gap: .8rem; padding: 1rem; background: var(--bianco); border-bottom: 1px solid #0002; }
   nav ul.aperto { display: flex; }

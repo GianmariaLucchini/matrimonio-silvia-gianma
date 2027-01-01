@@ -8,13 +8,38 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Montserrat:wght@300;400;600&family=Petit+Formal+Script&family=Pinyon+Script&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=8">
+  <script>
+    // L'invito parte all'arrivo e a ogni ricarica, non quando si torna alla Home dal sito.
+    {
+      const daSito = sessionStorage.getItem('saltaInvito');
+      sessionStorage.removeItem('saltaInvito');
+      const tipo = performance.getEntriesByType('navigation')[0]?.type;
+      if (tipo === 'reload' || (!daSito && tipo !== 'back_forward')) document.documentElement.classList.add('intro');
+    }
+  </script>
 </head>
 <body>
+  <div id="ingresso" aria-hidden="true">
+    <div class="trittico">
+      <div class="invito-3d chiuso">
+        <div class="pannello centro"><img src="img/invito/centro.webp?v=2" alt=""></div>
+        <div class="anta sx"><div class="dentro"><img src="img/invito/sinistra.webp?v=2" alt=""></div><div class="fuori"><img src="img/invito/anta-g.webp?v=2" alt=""></div></div>
+        <div class="anta dx"><div class="dentro"><img src="img/invito/destra.webp?v=2" alt=""></div><div class="fuori"><img src="img/invito/anta-s.webp?v=2" alt=""></div></div>
+      </div>
+    </div>
+    <div class="cuore"><img src="img/invito/centro.webp?v=2" alt=""></div>
+    <div class="porta sx">
+      <b>G</b><span>10.07</span><img src="img/calle-invito.png" alt="">
+    </div>
+    <div class="porta dx">
+      <b>S</b><span>2027</span><img src="img/calle-invito.png" alt="">
+    </div>
+  </div>
   <nav aria-label="Pagine">
     <a href="index.html" class="monogramma">G<span>S</span></a>
     <button type="button" id="menu" aria-expanded="false" aria-controls="voci" aria-label="Apri il menu">☰</button>
-    <ul id="voci"><li><a href="index.html" aria-current="page">Home</a></li><li><a href="dettagli.html">Dettagli</a></li><li><a href="alloggi.html">Alloggi</a></li><li><a href="regalo.html">Un pensiero</a></li><li><a href="faq.html">FAQ</a></li><li><a class="conferma" href="conferma.html">Conferma</a></li></ul>
+    <ul id="voci"><li><a href="index.html" aria-current="page">Home</a></li><li><a href="dettagli.html">Dettagli</a></li><li><a href="alloggi.html">Alloggi</a></li><li><a href="regalo.html">Un pensiero</a></li><li><a href="invito.html">Invito</a></li><li><a href="faq.html">FAQ</a></li><li><a class="conferma" href="conferma.html">Conferma</a></li></ul>
   </nav>
   <main>
     <header class="copertina">
@@ -38,7 +63,7 @@
           <div><strong data-unita="secondi">–</strong><span>secondi</span></div>
         </div>
       </div>
-      <figure class="cornice"><img src="img/calle-verde.png" alt="Calle"></figure>
+      <figure class="cornice"><img src="img/calle-verde.png?v=3" alt="Calle"></figure>
       <p class="saluto">Siamo felici di condividere con voi un giorno così speciale. Vi aspettiamo per festeggiare insieme, tra un brindisi in giardino, buon cibo, giochi e tanta musica.</p>
     </section>
 
@@ -56,7 +81,7 @@
 
     <section class="bianca">
       <div class="collage">
-        <div class="fiori" aria-hidden="true"><img src="img/calle-verde.png" alt=""><img src="img/calle-verde.png" alt=""><img src="img/calle-verde.png" alt=""><img src="img/calle-verde.png" alt=""></div>
+        <div class="fiori" aria-hidden="true"><img src="img/calle-verde.png?v=3" alt=""><img src="img/calle-verde.png?v=3" alt=""><img src="img/calle-verde.png?v=3" alt=""><img src="img/calle-verde.png?v=3" alt=""></div>
         <a class="busta" href="conferma.html" aria-label="Conferma la partecipazione">
           <span class="lettera"><small>Conferma la</small><strong>Presenza</strong><small>clicca qui</small></span>
           <span class="tasca"></span>
@@ -72,6 +97,7 @@
     <a href="index.html" class="monogramma">G<span>S</span></a>
     <p>Non vediamo l’ora di festeggiare con voi · 10.07.2027</p>
   </footer>
-  <script src="script.js"></script>
+  <script src="script.js?v=2"></script>
+  <script src="intro.js?v=6"></script>
 </body>
 </html>

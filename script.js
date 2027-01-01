@@ -27,3 +27,10 @@ document.getElementById('copia')?.addEventListener('click', async () => {
     esito.textContent = 'Copia non riuscita: selezionate l’IBAN a mano.';
   }
 });
+
+// Chi torna alla Home da un collegamento del sito non rivede l'invito.
+document.addEventListener('click', (e) => {
+  if (e.target.closest('a[href="index.html"]') && !e.ctrlKey && !e.metaKey && !e.shiftKey) {
+    sessionStorage.setItem('saltaInvito', '1');
+  }
+});
