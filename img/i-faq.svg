@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="#231f20">
+  <!-- due fumetti con il punto di domanda; #a89fb8 è il fondo delle polaroid -->
+  <path d="M74 38h12a8 8 0 0 1 8 8v22a8 8 0 0 1-8 8h-3l3 14-17-14H52a8 8 0 0 1-8-8v-2h22a8 8 0 0 0 8-8z"/>
+  <path d="M14 10h46a8 8 0 0 1 8 8v36a8 8 0 0 1-8 8H34L16 78l4-16h-6a8 8 0 0 1-8-8V18a8 8 0 0 1 8-8z"/>
+  <path d="M28 28c0-6 4-9.500 9.500-9.500S47 22 47 27c0 7-9.500 7-9.500 15" fill="none" stroke="#a89fb8" stroke-width="5.500" stroke-linecap="round"/>
+  <circle cx="37.500" cy="51.500" r="3.800" fill="#a89fb8"/>
+</svg>
